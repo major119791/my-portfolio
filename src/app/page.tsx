@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { CSSProperties, useState, useEffect, useRef } from "react";
 
 // ─── Global styles (cursor blink + fonts) ─────────────────────────────────────
@@ -17,6 +18,23 @@ const GlobalStyles = () => (
     .tok-num { color: #bd93f9; }
     .tok-type{ color: #8be9fd; }
     a.contact-link-hover:hover { border-color: #00ff88 !important; color: #00ff88 !important; }
+    @media (max-width: 640px) {
+      .portfolio-nav {
+        height: auto !important;
+        min-height: 56px;
+        padding: .75rem 1rem !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: .75rem !important;
+      }
+      .portfolio-nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: .5rem !important;
+      }
+      .portfolio-nav-links button { font-size: 10px !important; }
+      .portfolio-section { scroll-margin-top: 7rem; }
+    }
   `}</style>
 );
 
@@ -468,7 +486,7 @@ export default function Portfolio() {
   // Scroll spy
   useEffect(() => {
     const handler = () => {
-      const sections = ["about", "projects", "skills", "contact"];
+      const sections = ["about", "projects", "skills", "certificates", "contact"];
       for (const id of [...sections].reverse()) {
         const el = document.getElementById(id);
         if (el && window.scrollY >= el.offsetTop - 140) {
@@ -492,15 +510,16 @@ export default function Portfolio() {
       <div style={styles.scanline} />
 
       {/* ── NAV ── */}
-      <nav style={styles.nav}>
+      <nav className="portfolio-nav" style={styles.nav}>
         <div style={styles.navLogo}>
           <span style={{ color: "#7a94aa" }}>~/</span>my_portfolio<span style={{ color: "#7a94aa" }}>.dev</span>
         </div>
-        <div style={styles.navLinks}>
+        <div className="portfolio-nav-links" style={styles.navLinks}>
           {[
             { id: "about", label: "about" },
             { id: "projects", label: "projects" },
             { id: "skills", label: "skills" },
+            { id: "certificates", label: "experience" },
             { id: "contact", label: "contact" },
           ].map(({ id, label }) => (
             <button
@@ -520,23 +539,23 @@ export default function Portfolio() {
 
       {/* ── HERO ── */}
       <div style={styles.hero}>
-        <div style={styles.heroTag}>// Looking for OJT</div>
+        <div style={styles.heroTag}>{"// "}Seeking entry-level opportunities</div>
         <h1 style={styles.heroName}>
           {typedName}
           <span style={styles.cursor} />
         </h1>
-        <div style={styles.heroTitle}>3rd Year Computer Engineer Student</div>
+        <div style={styles.heroTitle}>4th Year Computer Engineer Student</div>
         <p style={styles.heroDesc}>
           BS Computer Engineering student at Cebu Institute of Technology. I build real-time mobile apps,
-          data-driven web platforms, and user-centered interfaces. Currently seeking OJT opportunities to
-          grow and contribute.
+          data-driven web platforms, and user-centered interfaces. I&apos;m seeking an entry-level role where I
+          can apply my skills and continue to grow.
         </p>
         <div style={styles.heroBtns}>
           <button onClick={() => scrollTo("projects")} style={styles.btnPrimary}>view my work</button>
           <button onClick={() => scrollTo("contact")} style={styles.btnSec}>contact info</button>
         </div>
         <div style={styles.heroStats}>
-          {[["5", "projects"], ["6+", "languages"], ["OJT", "ready"]].map(([num, label]) => (
+          {[["5", "projects"], ["6+", "languages"], ["1", "internship"]].map(([num, label]) => (
             <div key={label} style={styles.statBox}>
               <div style={styles.statNum}>{num}</div>
               <div style={styles.statLabel}>{label}</div>
@@ -546,7 +565,7 @@ export default function Portfolio() {
       </div>
 
       {/* ── ABOUT ── */}
-      <section id="about" style={styles.section}>
+      <section id="about" className="portfolio-section" style={styles.section}>
         <SectionHeader num="01." title="About me" />
         <div style={styles.aboutGrid}>
           <div style={styles.terminalBox}>
@@ -569,7 +588,7 @@ export default function Portfolio() {
               <span style={styles.prompt}>$</span>
               <span style={{ color: "#fff" }}>status</span>
             </div>
-            <div style={{ ...styles.termLine, paddingLeft: 16, color: "#00ff88", fontSize: 11 }}>open to OJT ✓</div>
+            <div style={{ ...styles.termLine, paddingLeft: 16, color: "#00ff88", fontSize: 11 }}>open to entry-level roles ✓</div>
           </div>
           <div style={styles.aboutText}>
             <p style={{ marginBottom: "1rem" }}>
@@ -587,15 +606,16 @@ export default function Portfolio() {
               <strong style={{ color: "#fff" }}>Figma</strong>.
             </p>
             <p>
-              I'm looking for an OJT where I can contribute, learn from experienced engineers, and ship
-              real software in a professional environment.
+              I completed my On-the-Job Training at Dinnox IT Solutions from June 16 to July 30, 2026,
+              gaining professional experience and contributing to the team. I&apos;m now seeking an entry-level
+              role where I can apply what I&apos;ve learned.
             </p>
           </div>
         </div>
       </section>
 
       {/* ── PROJECTS ── */}
-      <section id="projects" style={styles.section}>
+      <section id="projects" className="portfolio-section" style={styles.section}>
         <SectionHeader num="02." title="Featured Projects" />
         <div style={{ display: "flex", flexDirection: "column", gap: 1, background: "#1e2a38" }}>
           {PROJECTS.map((proj) => (
@@ -605,7 +625,7 @@ export default function Portfolio() {
       </section>
 
       {/* ── SKILLS ── */}
-      <section id="skills" style={styles.section}>
+      <section id="skills" className="portfolio-section" style={styles.section}>
         <SectionHeader num="03." title="Skills & Tools" />
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 1, background: "#1e2a38" }}>
           {SKILLS.map((cat) => (
@@ -621,12 +641,45 @@ export default function Portfolio() {
         </div>
       </section>
 
+      {/* ── EXPERIENCE ── */}
+      <section id="certificates" className="portfolio-section" style={styles.section}>
+        <SectionHeader num="04." title="Experience & Certificate" />
+        <div style={styles.certCard}>
+          <div>
+            <div style={styles.projNum}>DINNOX IT SOLUTIONS</div>
+            <div style={styles.projTitle}>On-the-Job Training</div>
+            <div style={styles.certDate}>June 16 – July 30, 2026</div>
+            <p style={styles.certDesc}>
+              Successfully completed my training in partnership with Dinnox IT Solutions. I demonstrated
+              dedication and professionalism while contributing to the team and developing my skills.
+            </p>
+            <div style={styles.certIssuer}>Certificate of Recognition · Issued August 12, 2026</div>
+          </div>
+          <a
+            href="/images/dinnox-certificate.png"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={styles.certImageLink}
+            aria-label="View the full Dinnox IT Solutions certificate"
+          >
+            <Image
+              src="/images/dinnox-certificate.png"
+              alt="Certificate of Recognition for completing On-the-Job Training at Dinnox IT Solutions"
+              width={992}
+              height={695}
+              style={styles.certImage}
+            />
+            <span style={styles.certImageCaption}>View certificate ↗</span>
+          </a>
+        </div>
+      </section>
+
       {/* ── CONTACT ── */}
-      <section id="contact" style={styles.section}>
-        <SectionHeader num="04." title="Contact" />
+      <section id="contact" className="portfolio-section" style={styles.section}>
+        <SectionHeader num="05." title="Contact" />
         <div style={styles.contactBox}>
-          <div style={styles.contactTitle}>// Seeking for OJT</div>
-          <div style={styles.contactSub}>Looking for internship opportunities. Let's build something together.</div>
+          <div style={styles.contactTitle}>{"// "}Seeking an entry-level role</div>
+          <div style={styles.contactSub}>Open to entry-level opportunities. Let&apos;s build something together.</div>
           <div style={styles.contactLinks}>
             {[
               { label: "Email me", href: "mailto:harliekhurt009@gmail.com" },
@@ -1201,6 +1254,30 @@ const styles: Record<string, CSSProperties> = {
     color: "#7a94aa",
     letterSpacing: .5,
   },
+  // EXPERIENCE
+  certCard: {
+    background: "#0f1117",
+    border: "1px solid #1e2a38",
+    padding: "1.5rem",
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+    gap: "1.5rem",
+    alignItems: "center",
+  },
+  certDate: { fontFamily: mono, fontSize: 12, color: "#b36cff", marginBottom: "1rem" },
+  certDesc: { fontSize: "1rem", color: "#7a94aa", lineHeight: 1.7, marginBottom: "1rem" },
+  certIssuer: { fontFamily: mono, fontSize: 11, color: "#3a5068" },
+  certImageLink: {
+    display: "flex",
+    flexDirection: "column",
+    gap: ".65rem",
+    padding: ".75rem",
+    border: "1px solid #1e2a38",
+    background: "#0a0c10",
+    textDecoration: "none",
+  },
+  certImage: { width: "100%", height: "auto", display: "block" },
+  certImageCaption: { fontFamily: mono, fontSize: 11, color: "#00ff88", textAlign: "right" },
   // CONTACT
   contactBox: {
     background: "#0f1117",
