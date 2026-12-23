@@ -504,8 +504,10 @@ export default function Portfolio() {
   };
 
   return (
-    <div style={styles.root}>
+    <div className="portfolio-root" style={styles.root}>
       <GlobalStyles />
+      <div className="portfolio-gif-background" aria-hidden="true" />
+      <div className="portfolio-gif-overlay" aria-hidden="true" />
       {/* Scanline overlay */}
       <div style={styles.scanline} />
 
@@ -538,29 +540,31 @@ export default function Portfolio() {
       </nav>
 
       {/* ── HERO ── */}
-      <div style={styles.hero}>
-        <div style={styles.heroTag}>{"// "}Seeking entry-level opportunities</div>
-        <h1 style={styles.heroName}>
-          {typedName}
-          <span style={styles.cursor} />
-        </h1>
-        <div style={styles.heroTitle}>4th Year Computer Engineer Student</div>
-        <p style={styles.heroDesc}>
-          BS Computer Engineering student at Cebu Institute of Technology. I build real-time mobile apps,
-          data-driven web platforms, and user-centered interfaces. I&apos;m seeking an entry-level role where I
-          can apply my skills and continue to grow.
-        </p>
-        <div style={styles.heroBtns}>
-          <button onClick={() => scrollTo("projects")} style={styles.btnPrimary}>view my work</button>
-          <button onClick={() => scrollTo("contact")} style={styles.btnSec}>contact info</button>
-        </div>
-        <div style={styles.heroStats}>
-          {[["5", "projects"], ["6+", "languages"], ["1", "internship"]].map(([num, label]) => (
-            <div key={label} style={styles.statBox}>
-              <div style={styles.statNum}>{num}</div>
-              <div style={styles.statLabel}>{label}</div>
-            </div>
-          ))}
+      <div className="portfolio-hero" style={styles.hero}>
+        <div className="hero-panel" style={styles.heroPanel}>
+          <div style={styles.heroTag}>{"// "}Seeking entry-level opportunities</div>
+          <h1 style={styles.heroName}>
+            {typedName}
+            <span className="portfolio-cursor" style={styles.cursor} />
+          </h1>
+          <div style={styles.heroTitle}>4th Year Computer Engineer Student</div>
+          <p style={styles.heroDesc}>
+            BS Computer Engineering student at Cebu Institute of Technology. I build real-time mobile apps,
+            data-driven web platforms, and user-centered interfaces. I&apos;m seeking an entry-level role where I
+            can apply my skills and continue to grow.
+          </p>
+          <div style={styles.heroBtns}>
+            <button className="hero-btn-primary" onClick={() => scrollTo("projects")} style={styles.btnPrimary}>view my work</button>
+            <button onClick={() => scrollTo("contact")} style={styles.btnSec}>contact info</button>
+          </div>
+          <div style={styles.heroStats}>
+            {[["5", "projects"], ["6+", "languages"], ["1", "internship"]].map(([num, label]) => (
+              <div key={label} style={styles.statBox}>
+                <div style={styles.statNum}>{num}</div>
+                <div style={styles.statLabel}>{label}</div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -768,7 +772,8 @@ const sans = "'Rajdhani', 'Segoe UI', sans-serif";
 
 const styles: Record<string, CSSProperties> = {
   root: {
-    background: "#0a0c10",
+    background: "transparent",
+    isolation: "isolate",
     color: "#c9d6e3",
     fontFamily: sans,
     minHeight: "100vh",
@@ -785,8 +790,9 @@ const styles: Record<string, CSSProperties> = {
   nav: {
     position: "sticky",
     top: 0, zIndex: 100,
-    background: "rgba(10,12,16,0.96)",
-    backdropFilter: "blur(10px)",
+    background: "rgba(10,12,16,0.85)",
+    backdropFilter: "blur(8px)",
+    WebkitBackdropFilter: "blur(8px)",
     borderBottom: "1px solid #1e2a38",
     padding: "0 2rem",
     display: "flex",
@@ -826,12 +832,21 @@ const styles: Record<string, CSSProperties> = {
     maxWidth: 960,
     margin: "0 auto",
   },
+  heroPanel: {
+    background: "rgba(10,12,16,0.65)",
+    backdropFilter: "blur(8px)",
+    WebkitBackdropFilter: "blur(8px)",
+    border: "1px solid rgba(0,255,136,0.15)",
+    borderRadius: 8,
+    padding: "2rem 2.5rem",
+  },
   heroTag: {
     fontFamily: mono,
     fontSize: 12,
     color: "#00ff88",
     letterSpacing: 2,
     marginBottom: "1rem",
+    textShadow: "0 2px 12px rgba(0,0,0,0.8)",
   },
   heroName: {
     fontFamily: sans,
@@ -841,6 +856,7 @@ const styles: Record<string, CSSProperties> = {
     lineHeight: 1.05,
     marginBottom: ".5rem",
     letterSpacing: -1,
+    textShadow: "0 2px 12px rgba(0,0,0,0.8)",
   },
   cursor: {
     display: "inline-block",
@@ -853,13 +869,15 @@ const styles: Record<string, CSSProperties> = {
   heroTitle: {
     fontFamily: mono,
     fontSize: "1rem",
-    color: "#b36cff",
+    color: "#d08cff",
     marginBottom: "1.5rem",
     letterSpacing: 1,
+    textShadow: "0 2px 12px rgba(0,0,0,0.8)",
   },
   heroDesc: {
     fontSize: "1.05rem",
-    color: "#7a94aa",
+    color: "#c9d1d9",
+    fontWeight: 400,
     maxWidth: 540,
     lineHeight: 1.7,
     marginBottom: "2.5rem",
@@ -868,30 +886,41 @@ const styles: Record<string, CSSProperties> = {
   btnPrimary: {
     fontFamily: mono, fontSize: 13,
     padding: ".6rem 1.5rem",
-    background: "transparent",
+    background: "rgba(0,255,136,0.12)",
     border: "1px solid #00ff88",
     color: "#00ff88",
     cursor: "pointer",
     letterSpacing: 1,
+    transition: "background .2s ease, color .2s ease",
   },
   btnSec: {
     fontFamily: mono, fontSize: 13,
     padding: ".6rem 1.5rem",
-    background: "transparent",
-    border: "1px solid #2a3a50",
-    color: "#7a94aa",
+    background: "rgba(10,12,16,0.85)",
+    border: "1px solid rgba(255,255,255,0.35)",
+    color: "#c9d1d9",
     cursor: "pointer",
     letterSpacing: 1,
   },
   heroStats: { display: "flex", gap: "1.5rem", flexWrap: "wrap" },
   statBox: {
-    border: "1px solid #1e2a38",
+    background: "rgba(10,12,16,0.85)",
+    border: "1px solid rgba(0,255,136,0.25)",
     padding: "1rem 1.5rem",
   },
   statNum: { fontFamily: mono, fontSize: "1.8rem", color: "#00ff88", fontWeight: 700 },
-  statLabel: { fontFamily: mono, fontSize: 11, color: "#3a5068", letterSpacing: 1, marginTop: ".2rem" },
+  statLabel: { fontFamily: mono, fontSize: 11, color: "#9aa7b8", letterSpacing: 1, marginTop: ".2rem" },
   // SECTIONS
-  section: { padding: "4rem 2rem", maxWidth: 960, margin: "0 auto" },
+  section: {
+    padding: "2.5rem",
+    maxWidth: 960,
+    margin: "2rem auto",
+    background: "rgba(10,12,16,0.65)",
+    backdropFilter: "blur(8px)",
+    WebkitBackdropFilter: "blur(8px)",
+    border: "1px solid rgba(0,255,136,0.15)",
+    borderRadius: 8,
+  },
   // ABOUT
   aboutGrid: {
     display: "grid",

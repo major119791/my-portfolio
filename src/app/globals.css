@@ -20,7 +20,69 @@
 }
 
 body {
-  background: var(--background);
+  background-color: #0a0c10;
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.portfolio-gif-background,
+.portfolio-gif-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.portfolio-gif-background {
+  background: #0a0c10 url("../../images/background.gif") center / cover no-repeat;
+  filter: brightness(0.9) saturate(0.9);
+  z-index: -2;
+}
+
+.portfolio-gif-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(10, 12, 16, 0.94) 0%,
+    rgba(10, 12, 16, 0.85) 45%,
+    rgba(10, 12, 16, 0.3) 100%
+  );
+  z-index: -1;
+}
+
+.hero-btn-primary:hover {
+  background: #00ff88 !important;
+  color: #0a0c10 !important;
+}
+
+@media (max-width: 640px) {
+  .portfolio-hero {
+    padding: 3rem 1rem 2rem !important;
+  }
+
+  .hero-panel {
+    padding: 1.25rem !important;
+  }
+
+  .portfolio-section {
+    padding: 2rem 1rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-gif-background {
+    background-image: url("../../images/background-still.png");
+  }
+
+  .portfolio-root {
+    background-color: #0a0c10;
+  }
+
+  .portfolio-cursor {
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
 }
